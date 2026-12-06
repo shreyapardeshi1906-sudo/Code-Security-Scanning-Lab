@@ -1,0 +1,12 @@
+{
+  "name": "complete-code-security-scanning-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intentionally vulnerable training fixture; do not deploy",
+  "scripts": {
+    "check": "node --check javascript_app/vulnerable.js"
+  },
+  "dependencies": {
+    "lodash": "^4.18.1"
+  }
+}

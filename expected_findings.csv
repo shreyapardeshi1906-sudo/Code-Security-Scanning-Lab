@@ -1,0 +1,41 @@
+ID,Category,File,Location_or_Pattern,Validation_Note
+VULN-01,SQL Injection,python_app/vulnerable_patterns.py,find_user,Concatenated untrusted value in SQL
+VULN-02,Command Injection,python_app/vulnerable_patterns.py,ping_host,Untrusted input reaches shell command
+VULN-03,Path Traversal,python_app/vulnerable_patterns.py,read_document,Untrusted path component
+VULN-04,Insecure Deserialization,python_app/vulnerable_patterns.py,load_session,pickle.loads on supplied bytes
+VULN-05,SSRF,python_app/vulnerable_patterns.py,fetch_url,Caller-controlled URL fetched server-side
+VULN-06,Weak Cryptography,python_app/vulnerable_patterns.py,weak_password_hash,MD5 used for password digest
+VULN-07,Hardcoded Secret,python_app/vulnerable_patterns.py,API_TOKEN,Fake lab token marker
+VULN-08,DOM XSS,javascript_app/vulnerable.js,showSearchResult,URL parameter reaches innerHTML
+VULN-09,Code Injection,javascript_app/vulnerable.js,calculateUserExpression,Dynamic eval
+VULN-10,Hardcoded Secret,javascript_app/vulnerable.js,SERVICE_TOKEN,Fake lab token marker
+VULN-11,NoSQL Injection,javascript_app/server_config.js,findAccount,Request body used as query filter
+VULN-12,Public Cloud Storage,infra/insecure_storage.tf,aws_s3_bucket_public_access_block,Public access restrictions disabled
+VULN-13,Broken Access Control,python_app/vulnerable_patterns.py,get_invoice,No resource ownership check
+VULN-14,IDOR,python_app/vulnerable_patterns.py,get_profile,User-selected object ID without authorization
+VULN-15,Broken Authentication,python_app/vulnerable_patterns.py,authenticate,Direct password comparison illustrative pattern
+VULN-16,Session Management,python_app/vulnerable_patterns.py,create_session,Predictable session identifier
+VULN-17,JWT Misconfiguration,python_app/vulnerable_patterns.py,decode_token_without_verification,Signature verification disabled
+VULN-18,Sensitive Data Exposure,python_app/vulnerable_patterns.py,serialize_customer,Private fields returned in response
+VULN-19,Security Misconfiguration,javascript_app/vulnerable.js,showError,Stack trace exposed to client
+VULN-20,CORS Misconfiguration,javascript_app/server_config.js,corsOptions,Wildcard origin combined with credentials
+VULN-21,CSRF,python_app/vulnerable_patterns.py,update_email,State-changing action lacks CSRF validation
+VULN-22,Open Redirect,python_app/vulnerable_patterns.py,redirect_to,Unvalidated redirect destination
+VULN-23,XXE / Unsafe XML Parsing,python_app/vulnerable_patterns.py,parse_untrusted_xml,Parser hardening needed for untrusted XML
+VULN-24,Race Condition,python_app/vulnerable_patterns.py,reserve_inventory,Non-atomic check-then-act
+VULN-25,Integer Overflow / Numeric Bounds,python_app/vulnerable_patterns.py,calculate_total,No input bounds or overflow validation
+VULN-26,ReDoS,python_app/vulnerable_patterns.py,validate_repeated_text,Nested ambiguous repetition
+VULN-27,Insecure File Upload,python_app/vulnerable_patterns.py,save_upload,Trusts supplied filename and path
+VULN-28,Missing Security Headers,javascript_app/server_config.js; javascript_app/index.html,configureApp and HTML head,No CSP/HSTS/frame protections configured
+VULN-29,Prototype Pollution,javascript_app/vulnerable.js,mergeOptions,Untrusted keys copied to object
+VULN-30,LDAP Injection,python_app/vulnerable_patterns.py,find_directory_user,Raw input concatenated into LDAP filter
+VULN-31,GraphQL Authorization Gap,python_app/vulnerable_patterns.py,resolve_private_document,Resolver returns object without ownership check
+VULN-32,Missing API Rate Limiting,python_app/vulnerable_patterns.py,password_reset_endpoint,No throttling shown in handler
+VULN-33,Insecure TLS Configuration,python_app/vulnerable_patterns.py,fetch_without_cert_validation,Certificate checks disabled
+VULN-34,Weak Randomness,javascript_app/vulnerable.js,makeResetToken,Math.random used for token-like value
+VULN-35,Sensitive Information in Logs,python_app/vulnerable_patterns.py,log_authentication,Password and token written to logs
+VULN-36,Dependency Risk,requirements.txt; package.json,Dependency manifests,Outdated versions; verify advisory applicability
+VULN-37,Outdated Container Base Image,infra/Dockerfile,FROM python:3.8,Old base image tag; scanner database determines CVEs
+VULN-38,Container/Kubernetes Privilege Misconfiguration,infra/Dockerfile; infra/k8s-insecure.yaml,root and privileged execution,Excessive container privileges
+VULN-39,Cloud IAM / Infrastructure Misconfiguration,infra/insecure_storage.tf; infra/Dockerfile; infra/k8s-insecure.yaml,Wildcard IAM and missing hardening,Infrastructure context required
+VULN-40,Encryption Key Exposure,python_app/vulnerable_patterns.py,ENCRYPTION_KEY,Fake lab key marker only

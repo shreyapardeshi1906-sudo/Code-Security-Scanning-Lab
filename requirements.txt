@@ -1,0 +1,5 @@
+
+# Old versions selected as dependency-scanning fixtures.
+# Verify advisories against the scanner's database and the current package ecosystem.
+flask==1.0
+requests==2.19.0
